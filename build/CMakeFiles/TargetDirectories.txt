@@ -1,4 +1,0 @@
-/home/abdullahkhatib/Game-Boy/build/CMakeFiles/output.elf.dir
-/home/abdullahkhatib/Game-Boy/build/CMakeFiles/flash.dir
-/home/abdullahkhatib/Game-Boy/build/CMakeFiles/edit_cache.dir
-/home/abdullahkhatib/Game-Boy/build/CMakeFiles/rebuild_cache.dir

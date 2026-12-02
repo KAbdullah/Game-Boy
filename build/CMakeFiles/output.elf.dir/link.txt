@@ -1,1 +1,0 @@
-arm-none-eabi-gcc -nostdlib -T /home/abdullahkhatib/Game-Boy/linker.ld CMakeFiles/output.elf.dir/startup.c.o CMakeFiles/output.elf.dir/src/main.c.o -o output.elf 
