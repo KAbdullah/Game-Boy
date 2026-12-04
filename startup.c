@@ -2,6 +2,7 @@
 
 extern uint32_t _sitcm;
 extern uint32_t _eitcm;
+extern uint32_t _siitcm;
 extern uint32_t _stext;
 extern uint32_t _etext;
 extern uint32_t _srodata;
@@ -14,6 +15,9 @@ extern uint32_t _ebss;
 extern uint32_t _sdisplay_buffer;
 extern uint32_t _edisplay_buffer;
 extern uint32_t _estack;
+extern uint32_t _sdtcm;
+extern uint32_t _edtcm;
+extern uint32_t _sidtcm;
 
 extern int main(void);
 
@@ -24,10 +28,28 @@ void Default_Handler(void) {
 void Reset_Handler(void) {
   uint32_t *src, *dst;
 
+  src = &_siitcm;
+  dst = &_sitcm;
+
+  while (dst < &_eitcm) {
+    *dst = *src;
+    dst++;
+    src++;
+  }
+
   src = &_sidata;
   dst = &_sdata;
 
   while (dst < &_edata) {
+    *dst = *src;
+    dst++;
+    src++;
+  }
+
+  src = &_sidtcm;
+  dst = &_sdtcm;
+
+  while (dst < &_edtcm) {
     *dst = *src;
     dst++;
     src++;
@@ -48,6 +70,7 @@ void Reset_Handler(void) {
   }
 
   main();
+  for(;;);
 }
 
 void NMI_Handler(void)            __attribute__((weak, alias("Default_Handler")));

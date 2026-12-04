@@ -19,72 +19,74 @@ _estack = ORIGIN(DTCM) + LENGTH(DTCM);
 SECTIONS 
 {
 
-  .itcm : {
-    _sitcm = .;
-    PROVIDE(_sitcm = .);
-    KEEP(*(.itcm))
-    KEEP(*(.itcm*))
-    . = ALIGN(4);
-    _eitcm = .;
-    PROVIDE(_eitcm = .);
-  } > ITCM
-
   .isr_vector : {
-    KEEP(*(.isr_vector))
+    KEEP(*(.isr_vector));
     . = ALIGN(4);
   } > FLASH1
 
   .text : {
     _stext = .;
-    PROVIDE(_stext = .);
-    KEEP(*(.text))
-    KEEP(*(.text*))
-    KEEP(*(.glue_7))
-    KEEP(*(.glue_7t))
+    KEEP(*(.text));
+    KEEP(*(.text*));
+    KEEP(*(.glue_7));
+    KEEP(*(.glue_7t));
     . = ALIGN(4);
     _etext = .;
-    PROVIDE(_etext = .);
   } > FLASH1
 
   .rodata : {
     _srodata = .;
-    PROVIDE(_srodata = .);
-    *(.rodata)
-    *(.rodata*)
+    KEEP(*(.rodata));
+    KEEP(*(.rodata*));
     . = ALIGN(4);
     _erodata = .;
-    PROVIDE(_erodata = .);
   } > FLASH1
+
+  .itcm : {
+    _sitcm = .;
+    KEEP(*(.itcm));
+    KEEP(*(.itcm*));
+    . = ALIGN(4);
+    _eitcm = .;
+  } > ITCM AT> FLASH1
+
+  _siitcm = LOADADDR(.itcm);
 
   .data : {
     _sdata = .;
-    PROVIDE(sdata = .);
-    *(.data)
-    *(.data*)
+    KEEP(*(.data));
+    KEEP(*(.data*));
     . = ALIGN(4);
     _edata = .;
-    PROVIDE(edata = .);
-  } > DTCM AT> FLASH1
+  } > SRAM1 AT> FLASH1
 
   /*Start address of initialized data inside FLASH, will be used in startup file*/
   _sidata = LOADADDR(.data);
 
+  .dtcm : {
+    _sdtcm = .;
+    KEEP(*(.dtcm));
+    KEEP(*(.dtcm*));
+    . = ALIGN(4);
+    _edtcm = .;
+  } > DTCM AT> FLASH1
+
+  _sidtcm = LOADADDR(.dtcm);
+
   .bss (NOLOAD) : {
     _sbss = .;
-    PROVIDE(sbss = .);
-    *(.bss)
-    *(.COMMON)
+    KEEP(*(.bss));
+    KEEP(*(.bss*));
+    KEEP(*(COMMON));
     . = ALIGN(4);
     _ebss = .;
-    PROVIDE(ebss = .);
-  } > DTCM
+  } > SRAM1
 
   .display_buffer (NOLOAD) : {
     _sdisplay_buffer = .;
-    PROVIDE(_sdisplay_buffer = .);
-    KEEP(*(.display_buffer))
+    KEEP(*(.display_buffer));
     . = ALIGN(4);
     _edisplay_buffer = .;
-    PROVIDE(_edisplay_buffer = .);
   } > AXI_SRAM
+
 }
